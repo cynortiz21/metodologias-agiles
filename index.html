@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologías Ágiles - Guía Completa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s;
+        }
+
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, var(--primary), #1e40af);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .value-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .principles-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .principle-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-left: 4px solid var(--secondary);
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .principle-item:hover {
+            transform: translateX(5px);
+        }
+
+        .framework-section {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .framework-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .framework-header h3 {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .framework-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .framework-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .framework-box h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .framework-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .framework-box li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .framework-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .glosario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .glosario-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .glosario-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-left-color: var(--secondary);
+        }
+
+        .glosario-item h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .glosario-item p {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .glosario-item p strong {
+            color: var(--secondary);
+        }
+
+        .glosario-item.hidden {
+            display: none;
+        }
+
+        #searchGlosario:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .steps-container {
+            margin-top: 2rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .openproject-guide {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .guide-steps {
+            margin-top: 2rem;
+        }
+
+        .guide-step {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .guide-step h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .guide-step ol {
+            padding-left: 1.5rem;
+        }
+
+        .guide-step li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚀 Metodologías Ágiles</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#que-son">¿Qué son?</a></li>
+                <li><a href="#manifiesto">Manifiesto</a></li>
+                <li><a href="#marcos">Marcos</a></li>
+                <li><a href="#aplicar">Cómo Aplicar</a></li>
+                <li><a href="#glosario">Glosario</a></li>
+                <li><a href="#openproject">OpenProject</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <h1>Metodologías Ágiles</h1>
+        <p>Transforma tu forma de trabajar con filosofías y marcos que priorizan la adaptabilidad, la colaboración y la entrega de valor continuo</p>
+        <a href="#que-son" class="cta-button">Comenzar Ahora</a>
+    </section>
+
+    <section class="section" id="que-son">
+        <h2 class="section-title">¿Qué son las Metodologías Ágiles?</h2>
+        <p class="section-subtitle">Las metodologías ágiles son enfoques de gestión de proyectos que promueven el desarrollo iterativo, la colaboración continua y la flexibilidad ante el cambio.</p>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Adaptabilidad</h3>
+                <p>Responden rápidamente a los cambios del mercado y las necesidades del cliente, permitiendo ajustar prioridades en cualquier momento.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>Colaboración</h3>
+                <p>Fomentan la comunicación constante entre equipos multidisciplinarios y stakeholders para maximizar el valor entregado.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3>Entrega Continua</h3>
+                <p>Producen incrementos funcionales del producto de manera frecuente, obteniendo feedback temprano y validando hipótesis.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Enfoque en Valor</h3>
+                <p>Priorizan las características que aportan mayor valor al cliente, optimizando el retorno de inversión.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Mejora Continua</h3>
+                <p>Implementan ciclos de retrospectiva y aprendizaje para optimizar procesos y aumentar la eficiencia del equipo.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💡</div>
+                <h3>Transparencia</h3>
+                <p>Mantienen visibilidad total del progreso, obstáculos y métricas para facilitar la toma de decisiones informadas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="manifiesto" style="background: var(--light);">
+        <h2 class="section-title">Filosofía y Manifiesto Ágil</h2>
+        <p class="section-subtitle">El Manifiesto Ágil fue creado en 2001 por 17 desarrolladores de software que buscaban alternativas a los procesos tradicionales rígidos.</p>
+
+        <h3 style="text-align: center; color: var(--primary); margin: 3rem 0 2rem; font-size: 2rem;">Los 4 Valores Fundamentales</h3>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <h4>Individuos e interacciones</h4>
+                <p>sobre procesos y herramientas</p>
+            </div>
+            <div class="value-card">
+                <h4>Software funcionando</h4>
+                <p>sobre documentación extensiva</p>
+            </div>
+            <div class="value-card">
+                <h4>Colaboración con el cliente</h4>
+                <p>sobre negociación contractual</p>
+            </div>
+            <div class="value-card">
+                <h4>Respuesta ante el cambio</h4>
+                <p>sobre seguir un plan</p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; color: var(--primary); margin: 4rem 0 2rem; font-size: 2rem;">Los 12 Principios Ágiles</h3>
+        
+        <div class="principles-list">
+            <div class="principle-item">
+                <strong>1.</strong> Satisfacer al cliente mediante la entrega temprana y continua de software con valor.
+            </div>
+            <div class="principle-item">
+                <strong>2.</strong> Aceptar que los requisitos cambien, incluso en etapas tardías del desarrollo.
+            </div>
+            <div class="principle-item">
+                <strong>3.</strong> Entregar software funcional frecuentemente, en plazos cortos.
+            </div>
+            <div class="principle-item">
+                <strong>4.</strong> Colaboración diaria entre el equipo de negocio y los desarrolladores.
+            </div>
+            <div class="principle-item">
+                <strong>5.</strong> Construir proyectos en torno a individuos motivados y darles el entorno y apoyo que necesitan.
+            </div>
+            <div class="principle-item">
+                <strong>6.</strong> La conversación cara a cara es el método más eficiente de comunicación.
+            </div>
+            <div class="principle-item">
+                <strong>7.</strong> El software funcionando es la medida principal de progreso.
+            </div>
+            <div class="principle-item">
+                <strong>8.</strong> Promover el desarrollo sostenible manteniendo un ritmo constante indefinidamente.
+            </div>
+            <div class="principle-item">
+                <strong>9.</strong> La atención continua a la excelencia técnica y al buen diseño mejora la agilidad.
+            </div>
+            <div class="principle-item">
+                <strong>10.</strong> La simplicidad es esencial: maximizar la cantidad de trabajo no realizado.
+            </div>
+            <div class="principle-item">
+                <strong>11.</strong> Las mejores arquitecturas emergen de equipos auto-organizados.
+            </div>
+            <div class="principle-item">
+                <strong>12.</strong> Reflexionar regularmente sobre cómo ser más efectivos y ajustar el comportamiento.
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="marcos">
+        <h2 class="section-title">Marcos de Trabajo Principales</h2>
+        <p class="section-subtitle">Los marcos ágiles proporcionan estructuras específicas para implementar los valores y principios del Manifiesto Ágil.</p>
+
+        <div class="framework-section">
+            <div class="framework-header">
+                <span style="font-size: 3rem;">🏃</span>
+                <h3>Scrum</h3>
+            </div>
+            <p style="margin-bottom: 2rem;">Scrum es un marco que permite trabajar en sprints (iteraciones) cortas, con roles definidos y eventos regulares para maximizar la transparencia y adaptabilidad.</p>
+            
+            <div class="framework-content">
+                <div class="framework-box">
+                    <h4>Roles</h4>
+                    <ul>
+                        <li><strong>Scrum Master:</strong> Facilita el proceso y elimina impedimentos</li>
+                        <li><strong>Product Owner:</strong> Define prioridades y gestiona el backlog</li>
+                        <li><strong>Development Team:</strong> Equipo multifuncional que construye el producto</li>
+                    </ul>
+                </div>
+                <div class="framework-box">
+                    <h4>Eventos</h4>
+                    <ul>
+                        <li><strong>Sprint:</strong> Iteración de 1-4 semanas</li>
+                        <li><strong>Sprint Planning:</strong> Planificación del trabajo del sprint</li>
+                        <li><strong>Daily Scrum:</strong> Reunión diaria de 15 minutos</li>
+                        <li><strong>Sprint Review:</strong> Demostración del incremento</li>
+                        <li><strong>Sprint Retrospective:</strong> Reflexión y mejora del proceso</li>
+                    </ul>
+                </div>
+                <div class="framework-box">
+                    <h4>Artefactos</h4>
+                    <ul>
+                        <li><strong>Product Backlog:</strong> Lista priorizada de funcionalidades</li>
+                        <li><strong>Sprint Backlog:</strong> Tareas seleccionadas para el sprint</li>
+                        <li><strong>Incremento:</strong> Suma de todos los elementos completados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="framework-section">
+            <div class="framework-header">
+                <span style="font-size: 3rem;">📋</span>
+                <h3>Kanban</h3>
+            </div>
+            <p style="margin-bottom: 2rem;">Kanban es un método visual para gestionar el trabajo que enfatiza el flujo continuo y la limitación del trabajo en progreso.</p>
+            
+            <div class="framework-content">
+                <div class="framework-box">
+                    <h4>Principios Fundamentales</h4>
+                    <ul>
+                        <li>Visualizar el flujo de trabajo</li>
+                        <li>Limitar el trabajo en progreso (WIP)</li>
+                        <li>Gestionar el flujo</li>
+                        <li>Hacer políticas explícitas</li>
+                        <li>Implementar ciclos de feedback</li>
+                        <li>Mejorar colaborativamente</li>
+                    </ul>
+                </div>
+                <div class="framework-box">
+                    <h4>Visualización del Tablero</h4>
+                    <ul>
+                        <li><strong>Por Hacer:</strong> Tareas pendientes</li>
+                        <li><strong>En Progreso:</strong> Trabajo activo (con límite WIP)</li>
+                        <li><strong>En Revisión:</strong> Validación de calidad</li>
+                        <li><strong>Hecho:</strong> Tareas completadas</li>
+                    </ul>
+                </div>
+                <div class="framework-box">
+                    <h4>Beneficios Clave</h4>
+                    <ul>
+                        <li>Flexibilidad en las prioridades</li>
+                        <li>Reducción de cuellos de botella</li>
+                        <li>Tiempo de ciclo más predecible</li>
+                        <li>Mejora continua del proceso</li>
+                        <li>Mayor transparencia del trabajo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="aplicar" style="background: var(--light);">
+        <h2 class="section-title">Cómo Aplicar Metodologías Ágiles</h2>
+        <p class="section-subtitle">Implementar metodologías ágiles requiere un cambio cultural y de mentalidad, además de seguir prácticas específicas.</p>
+
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Obtén el Compromiso del Equipo</h4>
+                    <p>Asegúrate de que todos comprendan los beneficios de trabajar con metodologías ágiles. Realiza talleres de capacitación sobre los valores y principios ágiles.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Elige el Marco Adecuado</h4>
+                    <p>Scrum es ideal para proyectos con alcance variable. Kanban funciona mejor para trabajo continuo y mantenimiento. Puedes combinar elementos de ambos (Scrumban).</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Define Roles y Responsabilidades</h4>
+                    <p>Asigna claramente los roles (Product Owner, Scrum Master, equipo). Asegúrate de que cada persona entienda sus responsabilidades y autoridad.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Crea tu Backlog Inicial</h4>
+                    <p>Recopila y prioriza las historias de usuario o tareas. Usa criterios como valor de negocio, esfuerzo y dependencias para ordenarlas.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h4>Establece Rituales Regulares</h4>
+                    <p>Implementa las ceremonias ágiles: planificación, dailies, reviews y retrospectivas. La consistencia es clave para crear el hábito.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h4>Mide y Adapta</h4>
+                    <p>Usa métricas como velocidad, tiempo de ciclo y burndown charts. Ajusta el proceso basándote en datos y feedback del equipo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 2rem; border-radius: 15px; margin-top: 3rem;">
+            <h3 style="color: var(--primary); margin-bottom: 1.5rem;">⚠️ Errores Comunes a Evitar</h3>
+            <div class="cards-grid">
+                <div style="padding: 1.5rem; background: var(--light); border-radius: 10px;">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Falsa Agilidad</h4>
+                    <p>Llamar "sprints" a fases sin aplicar los valores ágiles reales.</p>
+                </div>
+                <div style="padding: 1.5rem; background: var(--light); border-radius: 10px;">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Falta de Compromiso</h4>
+                    <p>No dedicar tiempo a las ceremonias o participar sin involucrarse.</p>
+                </div>
+                <div style="padding: 1.5rem; background: var(--light); border-radius: 10px;">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Ignorar Retrospectivas</h4>
+                    <p>No actuar sobre las mejoras identificadas en las retrospectivas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="glosario" style="background: var(--light);">
+        <h2 class="section-title">📖 Glosario de Términos Ágiles</h2>
+        <p class="section-subtitle">Diccionario completo de términos y conceptos que escucharás en el mundo de las metodologías ágiles, explicados en español claro y sencillo</p>
+
+        <div style="background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+            <div style="margin-bottom: 1rem;">
+                <input type="text" id="searchGlosario" placeholder="🔍 Buscar término..." style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 10px; font-size: 1rem; transition: border-color 0.3s;">
+            </div>
+            <p style="color: var(--text); opacity: 0.7; font-size: 0.9rem;">Escribe cualquier palabra para filtrar el glosario</p>
+        </div>
+
+        <div class="glosario-grid" id="glosarioContent">
+            <div class="glosario-item" data-term="backlog">
+                <h3>📋 Backlog (Lista de Trabajo)</h3>
+                <p><strong>Qué es:</strong> Una lista ordenada de todas las tareas, funcionalidades o mejoras que el equipo necesita hacer en un proyecto.</p>
+                <p><strong>En otras palabras:</strong> Es como una lista de pendientes priorizada, donde lo más importante está arriba.</p>
+                <p><strong>Ejemplo:</strong> "Necesitamos agregar el inicio de sesión al backlog porque es prioritario"</p>
+            </div>
+
+            <div class="glosario-item" data-term="sprint">
+                <h3>🏃 Sprint (Ciclo de Trabajo)</h3>
+                <p><strong>Qué es:</strong> Un período corto de tiempo (usualmente 1-4 semanas) donde el equipo trabaja para completar un conjunto específico de tareas.</p>
+                <p><strong>En otras palabras:</strong> Es como una carrera corta donde tienes un objetivo claro y un tiempo límite.</p>
+                <p><strong>Ejemplo:</strong> "En este sprint de 2 semanas vamos a terminar el módulo de pagos"</p>
+            </div>
+
+            <div class="glosario-item" data-term="daily standup scrum">
+                <h3>☕ Daily Standup / Daily Scrum (Reunión Diaria)</h3>
+                <p><strong>Qué es:</strong> Reunión muy corta (15 minutos) donde el equipo se pone al día sobre qué hicieron ayer, qué harán hoy y si tienen algún problema.</p>
+                <p><strong>En otras palabras:</strong> Como un café rápido con el equipo para sincronizarse cada mañana.</p>
+                <p><strong>Ejemplo:</strong> "En el daily de hoy comenté que estoy bloqueado esperando una respuesta"</p>
+            </div>
+
+            <div class="glosario-item" data-term="story historia usuario">
+                <h3>📝 User Story (Historia de Usuario)</h3>
+                <p><strong>Qué es:</strong> Una descripción simple de lo que un usuario quiere hacer en el sistema, escrita desde su perspectiva.</p>
+                <p><strong>En otras palabras:</strong> Contar qué necesita el usuario como si fuera una historia breve.</p>
+                <p><strong>Ejemplo:</strong> "Como cliente, quiero poder ver mi historial de compras para saber cuánto he gastado"</p>
+            </div>
+
+            <div class="glosario-item" data-term="retrospectiva retro">
+                <h3>🔄 Retrospectiva / Retro</h3>
+                <p><strong>Qué es:</strong> Reunión al final de cada sprint donde el equipo reflexiona sobre qué salió bien, qué salió mal y cómo mejorar.</p>
+                <p><strong>En otras palabras:</strong> Momento para aprender de los errores y celebrar los éxitos.</p>
+                <p><strong>Ejemplo:</strong> "En la retrospectiva decidimos que necesitamos mejores pruebas de calidad"</p>
+            </div>
+
+            <div class="glosario-item" data-term="velocity velocidad">
+                <h3>⚡ Velocity (Velocidad del Equipo)</h3>
+                <p><strong>Qué es:</strong> Medida de cuánto trabajo puede completar un equipo en un sprint.</p>
+                <p><strong>En otras palabras:</strong> Es como saber cuántos kilómetros puedes correr en una hora para planificar mejor.</p>
+                <p><strong>Ejemplo:</strong> "Nuestra velocidad promedio es de 30 puntos por sprint"</p>
+            </div>
+
+            <div class="glosario-item" data-term="burndown">
+                <h3>📉 Burndown Chart (Gráfico de Trabajo Restante)</h3>
+                <p><strong>Qué es:</strong> Gráfico que muestra cuánto trabajo queda por hacer durante el sprint.</p>
+                <p><strong>En otras palabras:</strong> Como ver cuánto combustible te queda en un viaje.</p>
+                <p><strong>Ejemplo:</strong> "El burndown muestra que vamos retrasados, necesitamos acelerar"</p>
+            </div>
+
+            <div class="glosario-item" data-term="product owner dueño producto">
+                <h3>👔 Product Owner (Dueño del Producto)</h3>
+                <p><strong>Qué es:</strong> La persona responsable de definir qué se construye y en qué orden de prioridad.</p>
+                <p><strong>En otras palabras:</strong> Es como el director de una película que decide qué escenas son más importantes.</p>
+                <p><strong>Ejemplo:</strong> "El Product Owner decidió que la funcionalidad de búsqueda es prioritaria"</p>
+            </div>
+
+            <div class="glosario-item" data-term="scrum master">
+                <h3>🎯 Scrum Master (Facilitador)</h3>
+                <p><strong>Qué es:</strong> La persona que ayuda al equipo a seguir las prácticas ágiles y elimina obstáculos.</p>
+                <p><strong>En otras palabras:</strong> Como un entrenador deportivo que guía al equipo y resuelve problemas.</p>
+                <p><strong>Ejemplo:</strong> "El Scrum Master nos ayudó a conseguir acceso al servidor de pruebas"</p>
+            </div>
+
+            <div class="glosario-item" data-term="wip work progress">
+                <h3>🚧 WIP - Work In Progress (Trabajo en Progreso)</h3>
+                <p><strong>Qué es:</strong> Tareas que están siendo trabajadas actualmente. En Kanban se limita cuántas tareas pueden estar en progreso al mismo tiempo.</p>
+                <p><strong>En otras palabras:</strong> Como tener un límite de cuántos platos puedes cocinar a la vez.</p>
+                <p><strong>Ejemplo:</strong> "Nuestro límite de WIP es 3 tareas por persona"</p>
+            </div>
+
+            <div class="glosario-item" data-term="epic épica">
+                <h3>🏔️ Epic (Épica)</h3>
+                <p><strong>Qué es:</strong> Una historia de usuario muy grande que se divide en varias historias más pequeñas.</p>
+                <p><strong>En otras palabras:</strong> Como un proyecto grande que se divide en tareas manejables.</p>
+                <p><strong>Ejemplo:</strong> "La épica 'Sistema de Pagos' incluye 15 historias de usuario"</p>
+            </div>
+
+            <div class="glosario-item" data-term="definition done hecho">
+                <h3>✅ Definition of Done (Definición de Terminado)</h3>
+                <p><strong>Qué es:</strong> Criterios claros que deben cumplirse para considerar una tarea como completada.</p>
+                <p><strong>En otras palabras:</strong> La lista de requisitos para decir que algo está realmente terminado.</p>
+                <p><strong>Ejemplo:</strong> "Nuestra definición de hecho incluye: código revisado, probado y documentado"</p>
+            </div>
+
+            <div class="glosario-item" data-term="stakeholder interesado">
+                <h3>👥 Stakeholder (Parte Interesada)</h3>
+                <p><strong>Qué es:</strong> Cualquier persona que tiene interés en el proyecto: clientes, jefes, usuarios finales.</p>
+                <p><strong>En otras palabras:</strong> Todas las personas a las que les importa el resultado del proyecto.</p>
+                <p><strong>Ejemplo:</strong> "Presentaremos el demo a todos los stakeholders el viernes"</p>
+            </div>
+
+            <div class="glosario-item" data-term="increment incremento">
+                <h3>📦 Increment (Incremento)</h3>
+                <p><strong>Qué es:</strong> El resultado funcional y utilizable que se produce al final de cada sprint.</p>
+                <p><strong>En otras palabras:</strong> Una versión mejorada del producto que realmente se puede usar.</p>
+                <p><strong>Ejemplo:</strong> "El incremento de este sprint incluye el nuevo diseño del login"</p>
+            </div>
+
+            <div class="glosario-item" data-term="acceptance criteria criterios aceptación">
+                <h3>📋 Acceptance Criteria (Criterios de Aceptación)</h3>
+                <p><strong>Qué es:</strong> Condiciones específicas que debe cumplir una funcionalidad para ser aceptada.</p>
+                <p><strong>En otras palabras:</strong> La lista de verificación que define si algo está bien hecho.</p>
+                <p><strong>Ejemplo:</strong> "Criterio: El usuario debe poder recuperar su contraseña en menos de 5 clics"</p>
+            </div>
+
+            <div class="glosario-item" data-term="planning poker">
+                <h3>🃏 Planning Poker (Estimación Colaborativa)</h3>
+                <p><strong>Qué es:</strong> Técnica donde el equipo usa cartas numeradas para estimar el esfuerzo de cada tarea de forma colaborativa.</p>
+                <p><strong>En otras palabras:</strong> Como un juego de cartas donde todos dicen cuánto tiempo creen que tomará algo.</p>
+                <p><strong>Ejemplo:</strong> "En el planning poker, todos estimamos que esta tarea es un 5"</p>
+            </div>
+
+            <div class="glosario-item" data-term="technical debt deuda técnica">
+                <h3>💳 Technical Debt (Deuda Técnica)</h3>
+                <p><strong>Qué es:</strong> Trabajo técnico pendiente que se acumula cuando se toman atajos para entregar más rápido.</p>
+                <p><strong>En otras palabras:</strong> Como posponer el mantenimiento de tu auto; eventualmente tendrás que hacerlo.</p>
+                <p><strong>Ejemplo:</strong> "Tenemos mucha deuda técnica, necesitamos un sprint para refactorizar"</p>
+            </div>
+
+            <div class="glosario-item" data-term="blocker impedimento">
+                <h3>🚫 Blocker / Impediment (Impedimento)</h3>
+                <p><strong>Qué es:</strong> Cualquier obstáculo que impide al equipo avanzar en su trabajo.</p>
+                <p><strong>En otras palabras:</strong> Un problema que te detiene y necesitas ayuda para resolverlo.</p>
+                <p><strong>Ejemplo:</strong> "Tengo un blocker: no tengo acceso a la base de datos de producción"</p>
+            </div>
+
+            <div class="glosario-item" data-term="timeboxing caja tiempo">
+                <h3>⏰ Timeboxing (Tiempo Acotado)</h3>
+                <p><strong>Qué es:</strong> Asignar un tiempo fijo y límite a una actividad o reunión.</p>
+                <p><strong>En otras palabras:</strong> Poner un límite de tiempo estricto para no perder el enfoque.</p>
+                <p><strong>Ejemplo:</strong> "Las dailies tienen un timeboxing de 15 minutos máximo"</p>
+            </div>
+
+            <div class="glosario-item" data-term="pair programming programación parejas">
+                <h3>👥 Pair Programming (Programación en Parejas)</h3>
+                <p><strong>Qué es:</strong> Dos desarrolladores trabajan juntos en la misma computadora: uno escribe código y el otro revisa en tiempo real.</p>
+                <p><strong>En otras palabras:</strong> Como conducir con copiloto: uno maneja, el otro navega.</p>
+                <p><strong>Ejemplo:</strong> "Haremos pair programming para resolver este bug complejo"</p>
+            </div>
+
+            <div class="glosario-item" data-term="refinement grooming">
+                <h3>🔍 Backlog Refinement / Grooming (Refinamiento)</h3>
+                <p><strong>Qué es:</strong> Reunión donde el equipo revisa, actualiza y clarifica las tareas del backlog.</p>
+                <p><strong>En otras palabras:</strong> Momento de "limpiar y organizar" la lista de pendientes.</p>
+                <p><strong>Ejemplo:</strong> "En el refinement dividimos esa historia grande en 4 más pequeñas"</p>
+            </div>
+
+            <div class="glosario-item" data-term="mvp minimum viable product">
+                <h3>🎯 MVP - Minimum Viable Product (Producto Mínimo Viable)</h3>
+                <p><strong>Qué es:</strong> La versión más simple de un producto que se puede lanzar para empezar a aprender de los usuarios.</p>
+                <p><strong>En otras palabras:</strong> La versión básica pero funcional que te permite validar una idea rápidamente.</p>
+                <p><strong>Ejemplo:</strong> "Nuestro MVP solo tendrá login, registro y búsqueda básica"</p>
+            </div>
+
+            <div class="glosario-item" data-term="spike investigación">
+                <h3>🔬 Spike (Investigación Técnica)</h3>
+                <p><strong>Qué es:</strong> Tiempo dedicado a investigar o experimentar con una tecnología antes de implementarla.</p>
+                <p><strong>En otras palabras:</strong> Como hacer una prueba piloto antes de comprometerte con algo.</p>
+                <p><strong>Ejemplo:</strong> "Haremos un spike de 2 días para evaluar si React Native funciona para nosotros"</p>
+            </div>
+
+            <div class="glosario-item" data-term="continuous integration integración continua">
+                <h3>🔄 Continuous Integration / CI (Integración Continua)</h3>
+                <p><strong>Qué es:</strong> Práctica donde el código se integra y prueba automáticamente varias veces al día.</p>
+                <p><strong>En otras palabras:</strong> Como tener un asistente que revisa tu trabajo constantemente para detectar errores temprano.</p>
+                <p><strong>Ejemplo:</strong> "Gracias al CI detectamos el bug 10 minutos después de subirlo"</p>
+            </div>
+
+            <div class="glosario-item" data-term="lead time">
+                <h3>⏱️ Lead Time (Tiempo de Entrega)</h3>
+                <p><strong>Qué es:</strong> Tiempo total desde que se solicita una tarea hasta que se completa y entrega.</p>
+                <p><strong>En otras palabras:</strong> Cuánto tiempo pasa desde que pides algo hasta que lo recibes.</p>
+                <p><strong>Ejemplo:</strong> "Nuestro lead time promedio es de 5 días por funcionalidad"</p>
+            </div>
+
+            <div class="glosario-item" data-term="cycle time">
+                <h3>🔄 Cycle Time (Tiempo de Ciclo)</h3>
+                <p><strong>Qué es:</strong> Tiempo que toma completar una tarea desde que se empieza a trabajar en ella.</p>
+                <p><strong>En otras palabras:</strong> Cuánto tiempo tardas en hacer algo una vez que empiezas.</p>
+                <p><strong>Ejemplo:</strong> "El cycle time de este bug fue de solo 2 horas"</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: white; border-radius: 15px;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">💡 Consejo</h3>
+            <p style="max-width: 700px; margin: 0 auto;">No necesitas memorizar todos estos términos de inmediato. Con la práctica diaria, estos conceptos se volverán naturales. ¡Guarda esta página en favoritos para consultarla cuando lo necesites!</p>
+        </div>
+    </section>
+
+    <section class="section" id="openproject">
+        <div class="openproject-guide">
+            <h2 class="section-title" style="color: var(--primary);">Guía de OpenProject</h2>
+            <p class="section-subtitle">OpenProject es una herramienta de código abierto para gestión de proyectos que soporta tanto Scrum como Kanban.</p>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">¿Qué es OpenProject?</h3>
+                <p>OpenProject es una plataforma colaborativa de gestión de proyectos que ofrece tableros Kanban, gestión de sprints, diagramas de Gantt, seguimiento de tiempo y más. Es ideal para equipos ágiles que buscan una alternativa open-source a herramientas comerciales.</p>
+            </div>
+
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <h4>📋 Crear un Tablero Kanban</h4>
+                    <ol>
+                        <li>Accede a tu proyecto en OpenProject</li>
+                        <li>Haz clic en "Tableros" en el menú lateral</li>
+                        <li>Selecciona "+ Tablero" y elige "Tablero básico" o "Tablero de acción"</li>
+                        <li>Nombra tu tablero (ej: "Desarrollo Frontend")</li>
+                        <li>Define las columnas: Por hacer, En progreso, En revisión, Hecho</li>
+                        <li>Configura los límites WIP para cada columna si lo deseas</li>
+                        <li>Guarda y comienza a agregar tarjetas</li>
+                    </ol>
+                </div>
+
+                <div class="guide-step">
+                    <h4>🏃 Configurar un Proyecto Scrum</h4>
+                    <ol>
+                        <li>Crea un nuevo proyecto o selecciona uno existente</li>
+                        <li>Ve a "Configuración del proyecto" → "Módulos"</li>
+                        <li>Activa "Backlogs" para habilitar funcionalidades Scrum</li>
+                        <li>Define tus versiones/sprints en "Versiones"</li>
+                        <li>Crea el Product Backlog con historias de usuario</li>
+                        <li>Inicia un sprint arrastrando historias desde el backlog</li>
+                        <li>Usa el gráfico de burndown para monitorear el progreso</li>
+                    </ol>
+                </div>
+
+                <div class="guide-step">
+                    <h4>📝 Gestionar Paquetes de Trabajo (Tarjetas)</h4>
+                    <ol>
+                        <li>Haz clic en "+ Crear" en cualquier tablero o backlog</li>
+                        <li>Selecciona el tipo: Tarea, Historia de usuario, Bug, etc.</li>
+                        <li>Completa los campos:
+                            <ul style="margin-top: 0.5rem; padding-left: 2rem;">
+                                <li><strong>Asunto:</strong> Título descriptivo</li>
+                                <li><strong>Descripción:</strong> Detalles y criterios de aceptación</li>
+                                <li><strong>Asignado a:</strong> Responsable de la tarea</li>
+                                <li><strong>Estimación:</strong> Story points o horas</li>
+                                <li><strong>Prioridad:</strong> Alta, Media, Baja</li>
+                            </ul>
+                        </li>
+                        <li>Arrastra y suelta las tarjetas entre columnas según avanzan</li>
+                        <li>Agrega comentarios, adjuntos y relaciona con otras tareas</li>
+                    </ol>
+                </div>
+
+                <div class="guide-step">
+                    <h4>⚙️ Funcionalidades Clave de OpenProject</h4>
+                    <ul style="padding-left: 2rem;">
+                        <li><strong>Vista de Equipo:</strong> Visualiza la carga de trabajo de cada miembro</li>
+                        <li><strong>Tracking de Tiempo:</strong> Registra horas trabajadas en cada tarea</li>
+                        <li><strong>Roadmap:</strong> Planifica releases y versiones futuras</li>
+                        <li><strong>Notificaciones:</strong> Mantente al día con menciones y cambios</li>
+                        <li><strong>Reportes:</strong> Genera reportes de productividad y progreso</li>
+                        <li><strong>Integraciones:</strong> Conecta con GitHub, GitLab, Nextcloud y más</li>
+                    </ul>
+                </div>
+
+                <div class="guide-step">
+                    <h4>💡 Consejos para Usar OpenProject Efectivamente</h4>
+                    <ul style="padding-left: 2rem;">
+                        <li>Actualiza el estado de tus tareas diariamente</li>
+                        <li>Usa etiquetas y categorías para organizar mejor el trabajo</li>
+        <li>Aprovecha las plantillas de proyectos para estandarizar procesos</li>
+                        <li>Configura workflows personalizados según las necesidades de tu equipo</li>
+                        <li>Revisa regularmente los gráficos de burndown y velocity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="recursos" style="background: var(--light);">
+        <h2 class="section-title">Recursos de Aprendizaje</h2>
+        <p class="section-subtitle">Guías prácticas, plantillas y herramientas para comenzar con metodologías ágiles</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Plantilla de Historia de Usuario</h3>
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; text-align: left;">
+                    <p style="font-weight: bold; color: var(--primary); margin-bottom: 1rem;">Formato recomendado:</p>
+                    <p style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                        <strong>Como</strong> [tipo de usuario]<br>
+                        <strong>Quiero</strong> [acción/funcionalidad]<br>
+                        <strong>Para</strong> [beneficio/valor]
+                    </p>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;"><strong>Ejemplo:</strong> Como cliente, quiero poder guardar mis productos favoritos para comprarlos después más fácilmente.</p>
+                </div>
+                <button onclick="copyUserStory()" style="width: 100%; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s;">📋 Copiar Plantilla</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✅</div>
+                <h3>Checklist de Definition of Done</h3>
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; text-align: left;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">✓ Código revisado por al menos un compañero</li>
+                        <li style="padding: 0.5rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">✓ Pruebas unitarias pasando</li>
+                        <li style="padding: 0.5rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">✓ Documentación actualizada</li>
+                        <li style="padding: 0.5rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">✓ Criterios de aceptación cumplidos</li>
+                        <li style="padding: 0.5rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">✓ Desplegado en ambiente de pruebas</li>
+                        <li style="padding: 0.5rem; background: white; border-radius: 5px;">✓ Sin bugs conocidos bloqueantes</li>
+                    </ul>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text); opacity: 0.8;">Personaliza esta lista según las necesidades de tu equipo</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Preguntas para Daily Standup</h3>
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; text-align: left;">
+                    <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem;">
+                        <strong style="color: var(--primary);">1.</strong> ¿Qué hice ayer?
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem;">
+                        <strong style="color: var(--primary);">2.</strong> ¿Qué haré hoy?
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--primary);">3.</strong> ¿Tengo algún impedimento?
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text); opacity: 0.8;">Recuerda: máximo 15 minutos, todos de pie</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Cómo Estimar con Story Points</h3>
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; text-align: left;">
+                    <p style="font-weight: bold; color: var(--primary); margin-bottom: 1rem;">Escala de Fibonacci:</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 0.5rem;">
+                        <div style="background: white; padding: 0.75rem; border-radius: 8px; text-align: center; font-weight: bold;">1</div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 8px; text-align: center; font-weight: bold;">2</div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 8px; text-align: center; font-weight: bold;">3</div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 8px; text-align: center; font-weight: bold;">5</div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 8px; text-align: center; font-weight: bold;">8</div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 8px; text-align: center; font-weight: bold;">13</div>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;"><strong>Consejo:</strong> 1 = tarea muy simple (< 4 horas), 13 = tarea compleja que debería dividirse</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Agenda de Retrospectiva</h3>
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; text-align: left;">
+                    <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem;">
+                        <strong style="color: var(--secondary);">😊 ¿Qué hicimos bien?</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Celebrar los éxitos del sprint</p>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem;">
+                        <strong style="color: var(--secondary);">🤔 ¿Qué podemos mejorar?</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Identificar áreas de oportunidad</p>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--secondary);">🎯 ¿Qué acciones tomaremos?</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Compromisos concretos y medibles</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛠️</div>
+                <h3>Herramientas Ágiles Gratuitas</h3>
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; text-align: left;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 0.75rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">
+                            <strong>Trello</strong> - Tableros Kanban simples
+                        </li>
+                        <li style="padding: 0.75rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">
+                            <strong>Jira</strong> - Gestión completa (gratis hasta 10 usuarios)
+                        </li>
+                        <li style="padding: 0.75rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">
+                            <strong>OpenProject</strong> - Open source, auto-hospedable
+                        </li>
+                        <li style="padding: 0.75rem; margin-bottom: 0.5rem; background: white; border-radius: 5px;">
+                            <strong>Asana</strong> - Gestión de tareas y proyectos
+                        </li>
+                        <li style="padding: 0.75rem; background: white; border-radius: 5px;">
+                            <strong>ClickUp</strong> - Todo en uno, muy personalizable
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 2rem; border-radius: 15px; margin-top: 3rem; text-align: center;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">📚 Recursos Externos Recomendados</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+                <a href="https://agilemanifesto.org/iso/es/manifesto.html" target="_blank" style="padding: 0.75rem 1.5rem; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; transition: transform 0.3s;">📜 Manifiesto Ágil Original</a>
+                <a href="https://www.scrum.org/resources/what-is-scrum" target="_blank" style="padding: 0.75rem 1.5rem; background: var(--secondary); color: white; text-decoration: none; border-radius: 8px; transition: transform 0.3s;">🏃 Guía de Scrum</a>
+                <a href="https://www.openproject.org/docs/" target="_blank" style="padding: 0.75rem 1.5rem; background: var(--dark); color: white; text-decoration: none; border-radius: 8px; transition: transform 0.3s;">📖 Docs OpenProject</a>
+                <a href="https://www.atlassian.com/es/agile" target="_blank" style="padding: 0.75rem 1.5rem; background: #0052CC; color: white; text-decoration: none; border-radius: 8px; transition: transform 0.3s;">💡 Atlassian Agile Coach</a>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, var(--primary), #1e40af); color: white; padding: 2rem; border-radius: 15px; margin-top: 2rem; text-align: center;">
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">💪 ¿Listo para empezar?</h3>
+            <p style="max-width: 600px; margin: 0 auto 1.5rem; opacity: 0.95;">No necesitas ser un experto para comenzar. Elige una práctica, pruébala con tu equipo durante 2 semanas y ajusta según lo que aprendan juntos.</p>
+            <a href="#aplicar" style="display: inline-block; padding: 1rem 2rem; background: white; color: var(--primary); text-decoration: none; border-radius: 50px; font-weight: bold; transition: transform 0.3s;">Ver Cómo Aplicar Ágil</a>
+        </div>
+    </section>
+
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; text-align: left; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem; font-size: 1.5rem;">🚀 Metodologías Ágiles</h3>
+                    <p style="opacity: 0.8; line-height: 1.8;">Aprende y aplica las mejores prácticas de desarrollo ágil para transformar tu forma de trabajar y entregar valor de manera continua.</p>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">Enlaces Rápidos</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#que-son" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">¿Qué son las metodologías ágiles?</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#manifiesto" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Manifiesto Ágil</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#marcos" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Scrum y Kanban</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#openproject" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Guía OpenProject</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">Recursos Externos</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="https://agilemanifesto.org/" target="_blank" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Agile Manifesto</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="https://www.scrum.org/" target="_blank" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Scrum.org</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="https://www.openproject.org/" target="_blank" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">OpenProject</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="https://kanbanblog.com/" target="_blank" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Kanban Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">Contacto y Redes</h4>
+                    <p style="opacity: 0.8; margin-bottom: 1rem;">¿Tienes preguntas o sugerencias?</p>
+                    <div style="display: flex; gap: 1rem; font-size: 1.5rem;">
+                        <a href="#" style="color: white; opacity: 0.8; transition: opacity 0.3s;">📧</a>
+                        <a href="#" style="color: white; opacity: 0.8; transition: opacity 0.3s;">💼</a>
+                        <a href="#" style="color: white; opacity: 0.8; transition: opacity 0.3s;">🐦</a>
+                        <a href="#" style="color: white; opacity: 0.8; transition: opacity 0.3s;">📱</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center;">
+                <p style="opacity: 0.7;">&copy; 2025 Metodologías Ágiles - Guía Educativa. Desarrollado con 💚 para la comunidad ágil.</p>
+                <p style="opacity: 0.6; margin-top: 0.5rem; font-size: 0.9rem;">Esta es una página educativa de código abierto. Siéntete libre de compartir y adaptar el contenido.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animación al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .principle-item, .step, .guide-step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Cambiar navbar al hacer scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Hover effects en enlaces del footer
+        document.querySelectorAll('footer a').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.opacity = '1';
+                this.style.transform = 'translateX(5px)';
+            });
+            link.addEventListener('mouseleave', function() {
+                this.style.opacity = '0.8';
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Funcionalidad de búsqueda en el glosario
+        const searchInput = document.getElementById('searchGlosario');
+        const glosarioItems = document.querySelectorAll('.glosario-item');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                glosarioItems.forEach(item => {
+                    const termData = item.getAttribute('data-term').toLowerCase();
+                    const content = item.textContent.toLowerCase();
+                    
+                    if (searchTerm === '' || termData.includes(searchTerm) || content.includes(searchTerm)) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+
+                // Mensaje si no hay resultados
+                const visibleItems = document.querySelectorAll('.glosario-item:not(.hidden)').length;
+                let noResultsMsg = document.getElementById('noResultsMessage');
+                
+                if (visibleItems === 0 && searchTerm !== '') {
+                    if (!noResultsMsg) {
+                        noResultsMsg = document.createElement('div');
+                        noResultsMsg.id = 'noResultsMessage';
+                        noResultsMsg.style.cssText = 'text-align: center; padding: 3rem; background: white; border-radius: 12px; margin-top: 2rem;';
+                        noResultsMsg.innerHTML = '<h3 style="color: var(--primary); margin-bottom: 1rem;">🔍 No se encontraron resultados</h3><p>Intenta con otro término o palabra clave</p>';
+                        document.getElementById('glosarioContent').insertAdjacentElement('afterend', noResultsMsg);
+                    }
+                } else if (noResultsMsg) {
+                    noResultsMsg.remove();
+                }
+            });
+        }
+
+        // Función para copiar plantilla de historia de usuario
+        function copyUserStory() {
+            const template = `Como [tipo de usuario]
+Quiero [acción/funcionalidad]
+Para [beneficio/valor]
+
+Criterios de Aceptación:
+- [ ] 
+- [ ] 
+- [ ] `;
+            
+            navigator.clipboard.writeText(template).then(() => {
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ ¡Copiado!';
+                btn.style.background = 'var(--secondary)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'var(--primary)';
+                }, 2000);
+            }).catch(() => {
+                alert('Plantilla:\n\n' + template);
+            });
+        }
+    </script>
+</body>
+</html>
